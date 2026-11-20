@@ -67,6 +67,7 @@
 | `sklad.supply.plan()` | `GET /api/v1/supply/plan` | Ресурс / страница |
 | `sklad.supply.availability()` | `GET /api/v1/supply/availability` | Ресурс / страница |
 | `sklad.supply.history()` | `GET /api/v1/supply/orders/{orderId}/history` | Ресурс / страница |
+| `sklad.salesLimits.availability()` | `GET /api/v1/sales/availability` | Ресурс / страница |
 | `sklad.events.list()` | `GET /api/v1/events` | Ресурс / страница |
 | `sklad.company.schema()` | `GET /api/v1/schema` | Ресурс / страница |
 

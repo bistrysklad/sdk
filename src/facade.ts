@@ -558,6 +558,19 @@ export function createBistryskladClient<
         ) as Promise<SdkResponse<S, "get_images_imageId_", M>>;
       },
     },
+    salesLimits: {
+      availability: (
+        query: SdkQuery<"sales_limits.availability">,
+        options?: CallOptions,
+      ): Promise<SdkResponse<S, "sales_limits.availability", M>> =>
+        invoke(
+          "sales_limits.availability",
+          {},
+          undefined,
+          query,
+          options,
+        ) as Promise<SdkResponse<S, "sales_limits.availability", M>>,
+    },
     events: {
       list: (
         query?: SdkQuery<"events.list">,

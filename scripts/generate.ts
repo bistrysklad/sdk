@@ -44,6 +44,7 @@ const groups: Record<string, string> = {
   billing: "billing",
   events: "events",
   supply: "supply",
+  sales_limits: "salesLimits",
   supply_profile: "supplyProfiles",
   stock_policy: "stockPolicies",
   supply_plan: "supplyPlan",

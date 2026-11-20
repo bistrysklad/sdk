@@ -1,3 +1,9 @@
+## 0.3.0-sales.20261120.4 — 2026-11-20
+
+- Typed salesLimits.availability for warehouse/SKU/day sales quantities, separate from physical stock.
+- Optional Order.salesDate and atomic order replacement through replacesOrderId.
+- Source/package candidate for integration; not published to the npm registry.
+
 ## 0.3.0-catalog.20261111.3
 
 - Catalog-scoped product definitions and values, separate generated catalogProduct types.

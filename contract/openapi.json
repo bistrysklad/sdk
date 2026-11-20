@@ -11439,6 +11439,23 @@
                     "format": "date-time",
                     "description": "Выбранное время выполнения в ISO 8601 с часовым поясом."
                   },
+                  "salesDate": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "examples": [
+                      "2026-11-29"
+                    ],
+                    "format": "date"
+                  },
+                  "replacesOrderId": {
+                    "type": "string",
+                    "examples": [
+                      "replace-with-id"
+                    ],
+                    "description": "ID склада, на котором выполняется учёт."
+                  },
                   "fulfillmentTimeZone": {
                     "type": [
                       "string",
@@ -12724,6 +12741,16 @@
                       }
                     },
                     "additionalProperties": false
+                  },
+                  "salesDate": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "examples": [
+                      "2026-11-29"
+                    ],
+                    "format": "date"
                   },
                   "fulfillmentAt": {
                     "type": [
@@ -23345,6 +23372,263 @@
         "description": "История обеспечения заказа\n\nЗаказы поставщикам, документы закупки, распознавание файлов и платежи. Создание черновика само по себе не проводит документ; движение зависит от его вида и подтверждённого статуса.\n\nПередайте Authorization: Bearer <API_TOKEN>. Все ID и связанные записи должны принадлежать этому пространству.\n\nДоступно токену для чтения. Изменения настроек, справочников и складских документов выполняются в кабинете.\n\nПосле окончания бесплатного месяца API-токены приостановлены (402 TRIAL_EXPIRED). Кабинет доступен для просмотра и экспорта; новые изменения требуют платного тарифа."
       }
     },
+    "/api/v1/sales/availability": {
+      "get": {
+        "operationId": "sales_limits.availability",
+        "summary": "Проверить лимиты до оформления заказа",
+        "tags": [
+          "Продажи"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "warehouseId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "examples": [
+                "replace-with-id"
+              ]
+            },
+            "description": "ID склада, на котором выполняется учёт."
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "examples": [
+                "2026-11-29"
+              ],
+              "format": "date"
+            },
+            "description": "Значение параметра; тип и допустимые значения приведены ниже."
+          },
+          {
+            "name": "items",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "examples": [
+                "[]"
+              ],
+              "maxLength": 12000
+            },
+            "description": "Строки документа или заказа; каждая строка содержит товар и количество."
+          },
+          {
+            "in": "header",
+            "name": "X-Bistrysklad-Company",
+            "required": false,
+            "description": "Company ID из сгенерированной схемы. Несовпадение отклоняется до записи данных.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Проверить лимиты до оформления заказа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SalesAvailabilityResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Исправьте поля, типы и ID связей; повтор без исправления не помогает.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "INVALID_REQUEST": {
+                    "summary": "INVALID_REQUEST",
+                    "description": "Исправьте поля, типы и ID связей; повтор без исправления не помогает.",
+                    "value": {
+                      "error": {
+                        "code": "INVALID_REQUEST",
+                        "message": "Некорректные или связанные данные"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Проверьте токен и адрес сервера; получите действующий токен у владельца.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "UNAUTHORIZED": {
+                    "summary": "UNAUTHORIZED",
+                    "description": "Проверьте токен и адрес сервера; получите действующий токен у владельца.",
+                    "value": {
+                      "error": {
+                        "code": "UNAUTHORIZED",
+                        "message": "Токен не найден или отозван"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Бесплатный период завершён. Кабинет доступен для просмотра и экспорта. API-токены и новые изменения доступны после подключения платного тарифа. Проверьте доступность нужной функции тарифу пространства.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "TRIAL_EXPIRED": {
+                    "summary": "TRIAL_EXPIRED",
+                    "description": "Кабинет доступен для просмотра и экспорта. API-токены и новые изменения доступны после подключения платного тарифа.",
+                    "value": {
+                      "error": {
+                        "code": "TRIAL_EXPIRED",
+                        "message": "Бесплатный месяц завершён"
+                      }
+                    }
+                  },
+                  "PLAN_FEATURE_REQUIRED": {
+                    "summary": "PLAN_FEATURE_REQUIRED",
+                    "description": "Проверьте доступность нужной функции тарифу пространства.",
+                    "value": {
+                      "error": {
+                        "code": "PLAN_FEATURE_REQUIRED",
+                        "message": "Возможность недоступна в текущем тарифе"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Владелец включает запись товаров или работу с заказами в настройках токена. Закрытые методы кабинета недоступны любому обычному токену. Проверьте пару токена и сгенерированной схемы компании. Для действий владельца используйте приложение и его сессию.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "TOKEN_PERMISSION_DENIED": {
+                    "summary": "TOKEN_PERMISSION_DENIED",
+                    "description": "Владелец включает запись товаров или работу с заказами в настройках токена. Закрытые методы кабинета недоступны любому обычному токену.",
+                    "value": {
+                      "error": {
+                        "code": "TOKEN_PERMISSION_DENIED",
+                        "message": "У токена нет нужного разрешения"
+                      }
+                    }
+                  },
+                  "SCHEMA_COMPANY_MISMATCH": {
+                    "summary": "SCHEMA_COMPANY_MISMATCH",
+                    "description": "Проверьте пару токена и сгенерированной схемы компании.",
+                    "value": {
+                      "error": {
+                        "code": "SCHEMA_COMPANY_MISMATCH",
+                        "message": "Схема SDK относится к другой компании"
+                      }
+                    }
+                  },
+                  "FORBIDDEN": {
+                    "summary": "FORBIDDEN",
+                    "description": "Для действий владельца используйте приложение и его сессию.",
+                    "value": {
+                      "error": {
+                        "code": "FORBIDDEN",
+                        "message": "Доступ запрещён"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Проверьте ID и пространство; запись могла быть удалена.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "NOT_FOUND": {
+                    "summary": "NOT_FOUND",
+                    "description": "Проверьте ID и пространство; запись могла быть удалена.",
+                    "value": {
+                      "error": {
+                        "code": "NOT_FOUND",
+                        "message": "Запись не найдена"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Защита от чрезмерной нагрузки; повтор после Retry-After. Снизьте параллельность обращений пространства и повторите после Retry-After. Повторите после Retry-After с тем же ключом команды; избегайте неограниченных повторов.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "WORKSPACE_BUSY": {
+                    "summary": "WORKSPACE_BUSY",
+                    "description": "Снизьте параллельность обращений пространства и повторите после Retry-After.",
+                    "value": {
+                      "error": {
+                        "code": "WORKSPACE_BUSY",
+                        "message": "Пространство временно занято"
+                      }
+                    }
+                  },
+                  "SERVICE_BUSY": {
+                    "summary": "SERVICE_BUSY",
+                    "description": "Повторите после Retry-After с тем же ключом команды; избегайте неограниченных повторов.",
+                    "value": {
+                      "error": {
+                        "code": "SERVICE_BUSY",
+                        "message": "Сервис занят. Повторите запрос после паузы."
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Ожидание после 429 в секундах",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "x-token-permission": "orders",
+        "x-sdk-method": "salesLimits.availability",
+        "description": "Проверить лимиты до оформления заказа\n\nЗаказы покупателей, время выполнения, резервы и статусные модели. Правила переходов и действий с остатком задаются моделью заказа.\n\nПередайте Authorization: Bearer <API_TOKEN>. Все ID и связанные записи должны принадлежать этому пространству.\n\nНужно отдельно включить «Работа с заказами» у токена в кабинете.\n\nПосле окончания бесплатного месяца API-токены приостановлены (402 TRIAL_EXPIRED). Кабинет доступен для просмотра и экспорта; новые изменения требуют платного тарифа."
+      }
+    },
     "/api/v1/events": {
       "get": {
         "tags": [
@@ -25955,6 +26239,9 @@
             "$ref": "#/components/schemas/Nullable%3Cstring%3E",
             "description": "Выбранное время выполнения в ISO 8601 с часовым поясом."
           },
+          "salesDate": {
+            "$ref": "#/components/schemas/Nullable%3Cstring%3E"
+          },
           "fulfillmentTimeZone": {
             "$ref": "#/components/schemas/Nullable%3Cstring%3E",
             "description": "Часовой пояс IANA, например Europe/Moscow."
@@ -27420,6 +27707,59 @@
           "missing",
           "state",
           "risk"
+        ]
+      },
+      "SalesAvailabilityResponse": {
+        "type": "object",
+        "properties": {
+          "canOrder": {
+            "type": "boolean"
+          },
+          "dateRequired": {
+            "type": "boolean"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "string",
+                  "description": "ID товара из каталога этого пространства."
+                },
+                "requested": {
+                  "type": "number"
+                },
+                "remaining": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "maxPerOrder": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "allowed": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "productId",
+                "requested",
+                "remaining",
+                "maxPerOrder",
+                "allowed"
+              ]
+            }
+          }
+        },
+        "required": [
+          "canOrder",
+          "dateRequired",
+          "lines"
         ]
       },
       "EventsPage": {

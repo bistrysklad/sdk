@@ -1731,6 +1731,34 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/sales/availability": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Проверить лимиты до оформления заказа
+         * @description Проверить лимиты до оформления заказа
+         *
+         *     Заказы покупателей, время выполнения, резервы и статусные модели. Правила переходов и действий с остатком задаются моделью заказа.
+         *
+         *     Передайте Authorization: Bearer <API_TOKEN>. Все ID и связанные записи должны принадлежать этому пространству.
+         *
+         *     Нужно отдельно включить «Работа с заказами» у токена в кабинете.
+         *
+         *     После окончания бесплатного месяца API-токены приостановлены (402 TRIAL_EXPIRED). Кабинет доступен для просмотра и экспорта; новые изменения требуют платного тарифа.
+         */
+        get: operations["sales_limits.availability"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/events": {
         parameters: {
             query?: never;
@@ -2244,6 +2272,7 @@ export interface components {
             orderedAt: components["schemas"]["Nullable<string>"];
             /** @description Выбранное время выполнения в ISO 8601 с часовым поясом. */
             fulfillmentAt: components["schemas"]["Nullable<string>"];
+            salesDate?: components["schemas"]["Nullable<string>"];
             /** @description Часовой пояс IANA, например Europe/Moscow. */
             fulfillmentTimeZone: components["schemas"]["Nullable<string>"];
             deliverySchedule?: components["schemas"]["DeliverySchedule"];
@@ -2624,6 +2653,18 @@ export interface components {
             missing: number;
             state: string;
             risk: string | null;
+        };
+        SalesAvailabilityResponse: {
+            canOrder: boolean;
+            dateRequired: boolean;
+            lines: {
+                /** @description ID товара из каталога этого пространства. */
+                productId: string;
+                requested: number;
+                remaining: number | null;
+                maxPerOrder: number | null;
+                allowed: boolean;
+            }[];
         };
         EventsPage: {
             events: components["schemas"]["WarehouseEvent"][];
@@ -6365,6 +6406,16 @@ export interface operations {
                      */
                     fulfillmentAt?: string | null;
                     /**
+                     * Format: date
+                     * @example 2026-11-29
+                     */
+                    salesDate?: string | null;
+                    /**
+                     * @description ID склада, на котором выполняется учёт.
+                     * @example replace-with-id
+                     */
+                    replacesOrderId?: string;
+                    /**
                      * @description Часовой пояс IANA, например Europe/Moscow.
                      * @example Europe/Moscow
                      */
@@ -6779,6 +6830,11 @@ export interface operations {
                         /** @example 12:00 */
                         to: string;
                     };
+                    /**
+                     * Format: date
+                     * @example 2026-11-29
+                     */
+                    salesDate?: string | null;
                     /**
                      * Format: date-time
                      * @description Выбранное время выполнения в ISO 8601 с часовым поясом.
@@ -10254,6 +10310,92 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SupplyHistoryResponse"];
+                };
+            };
+            /** @description Исправьте поля, типы и ID связей; повтор без исправления не помогает. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Проверьте токен и адрес сервера; получите действующий токен у владельца. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Бесплатный период завершён. Кабинет доступен для просмотра и экспорта. API-токены и новые изменения доступны после подключения платного тарифа. Проверьте доступность нужной функции тарифу пространства. */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Владелец включает запись товаров или работу с заказами в настройках токена. Закрытые методы кабинета недоступны любому обычному токену. Проверьте пару токена и сгенерированной схемы компании. Для действий владельца используйте приложение и его сессию. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Проверьте ID и пространство; запись могла быть удалена. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Защита от чрезмерной нагрузки; повтор после Retry-After. Снизьте параллельность обращений пространства и повторите после Retry-After. Повторите после Retry-After с тем же ключом команды; избегайте неограниченных повторов. */
+            429: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    "sales_limits.availability": {
+        parameters: {
+            query: {
+                /** @description ID склада, на котором выполняется учёт. */
+                warehouseId: string;
+                /** @description Значение параметра; тип и допустимые значения приведены ниже. */
+                date?: string;
+                /** @description Строки документа или заказа; каждая строка содержит товар и количество. */
+                items: string;
+            };
+            header?: {
+                /** @description Company ID из сгенерированной схемы. Несовпадение отклоняется до записи данных. */
+                "X-Bistrysklad-Company"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Проверить лимиты до оформления заказа */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalesAvailabilityResponse"];
                 };
             };
             /** @description Исправьте поля, типы и ID связей; повтор без исправления не помогает. */

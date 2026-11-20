@@ -378,6 +378,12 @@ export const metadata = {
     binary: false,
     "x-sdk-command": false,
   },
+  "sales_limits.availability": {
+    method: "get",
+    path: "/api/v1/sales/availability",
+    binary: false,
+    "x-sdk-command": false,
+  },
   "events.list": {
     method: "get",
     path: "/api/v1/events",

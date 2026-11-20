@@ -95,6 +95,7 @@ type Query<I extends keyof operations> = operations[I]["parameters"]["query"];
     billing: "billing",
     events: "events",
     supply: "supply",
+    sales_limits: "salesLimits",
     supply_profile: "supplyProfiles",
     stock_policy: "stockPolicies",
     supply_plan: "supplyPlan",
