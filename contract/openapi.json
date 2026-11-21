@@ -27744,6 +27744,12 @@
                 },
                 "allowed": {
                   "type": "boolean"
+                },
+                "restrictions": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SalesLimitWindow"
+                  }
                 }
               },
               "required": [
@@ -27760,6 +27766,46 @@
           "canOrder",
           "dateRequired",
           "lines"
+        ]
+      },
+      "SalesLimitWindow": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "fromDate": {
+            "type": "string"
+          },
+          "toDate": {
+            "type": "string"
+          },
+          "maximum": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "maxPerOrder": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "remaining": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "key",
+          "fromDate",
+          "toDate",
+          "maximum",
+          "maxPerOrder",
+          "remaining"
         ]
       },
       "EventsPage": {

@@ -2664,7 +2664,16 @@ export interface components {
                 remaining: number | null;
                 maxPerOrder: number | null;
                 allowed: boolean;
+                restrictions?: components["schemas"]["SalesLimitWindow"][];
             }[];
+        };
+        SalesLimitWindow: {
+            key: string;
+            fromDate: string;
+            toDate: string;
+            maximum: number | null;
+            maxPerOrder: number | null;
+            remaining: number | null;
         };
         EventsPage: {
             events: components["schemas"]["WarehouseEvent"][];

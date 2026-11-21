@@ -1,6 +1,6 @@
 {
   "name": "@bistrysklad/sdk",
-  "version": "0.3.0-sales.20261120.4",
+  "version": "0.3.0-limits-ui.20261121.1",
   "description": "Typed client and company schema generator for Bistry Sklad",
   "type": "module",
   "license": "MIT",

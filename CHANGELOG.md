@@ -1,3 +1,9 @@
+## 0.3.0-limits-ui.20261121.1 — 2026-11-21
+
+- Optional delivery restriction windows in salesLimits.availability: inclusive dates, remaining capacity, per-order cap and stable rule key.
+- Existing canOrder and dateRequired semantics remain compatible; server transactions enforce all applicable limits.
+- Local package candidate; not published to the npm registry.
+
 ## 0.3.0-sales.20261120.4 — 2026-11-20
 
 - Typed salesLimits.availability for warehouse/SKU/day sales quantities, separate from physical stock.
