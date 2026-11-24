@@ -7512,6 +7512,11 @@ export interface operations {
                         expectedReserved: number;
                         /** @example 1 */
                         physical: number;
+                        /**
+                         * @description Сохранить излишек без оценки, даже если в карточке есть закупочная цена.
+                         * @example false
+                         */
+                        deferValuation?: boolean;
                     }[];
                 };
             };

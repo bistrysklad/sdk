@@ -14812,6 +14812,13 @@
                             1
                           ],
                           "multipleOf": 0.001
+                        },
+                        "deferValuation": {
+                          "type": "boolean",
+                          "examples": [
+                            false
+                          ],
+                          "description": "Сохранить излишек без оценки, даже если в карточке есть закупочная цена."
                         }
                       },
                       "additionalProperties": false
