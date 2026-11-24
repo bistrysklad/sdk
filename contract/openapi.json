@@ -28204,6 +28204,9 @@
       "ResourceQuery": {
         "type": "object",
         "properties": {
+          "catalog": {
+            "$ref": "#/components/schemas/CatalogPublicationFilter"
+          },
           "hideBundleComponents": {
             "type": "boolean"
           },
@@ -28298,6 +28301,14 @@
             "description": "Порядок выдачи; default в каталоге витрины сохраняет настроенную сортировку."
           }
         }
+      },
+      "CatalogPublicationFilter": {
+        "type": "string",
+        "enum": [
+          "all",
+          "published",
+          "unpublished"
+        ]
       },
       "ResourceCondition": {
         "type": "object",

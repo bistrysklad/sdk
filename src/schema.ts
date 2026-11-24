@@ -2769,6 +2769,7 @@ export interface components {
             salesWorkflowId: components["schemas"]["Nullable<EntityId>"];
         };
         ResourceQuery: {
+            catalog?: components["schemas"]["CatalogPublicationFilter"];
             hideBundleComponents?: boolean;
             /** @description Размер страницы; допустимый диапазон указан в схеме этого метода. */
             limit?: number;
@@ -2801,6 +2802,8 @@ export interface components {
                 direction: "asc" | "desc";
             } | null;
         };
+        /** @enum {string} */
+        CatalogPublicationFilter: "all" | "published" | "unpublished";
         ResourceCondition: {
             /** @description ID записи в этом пространстве; берите из ответа API. */
             id: string;
