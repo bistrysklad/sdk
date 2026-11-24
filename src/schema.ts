@@ -2466,7 +2466,7 @@ export interface components {
             /** @description Количество товара в его единице измерения. */
             quantity: number;
             /** @description Стоимость единицы партии в основных денежных единицах. */
-            unitCost: number;
+            unitCost: components["schemas"]["Nullable<number>"];
             supplier: string;
             reference: string;
             createdAt: string;
@@ -2487,7 +2487,7 @@ export interface components {
             toWarehouseId: components["schemas"]["Nullable<EntityId>"];
             /** @description Количество товара в его единице измерения. */
             quantity: number;
-            amount: number;
+            amount: components["schemas"]["Nullable<number>"];
             reference: components["schemas"]["Nullable<string>"];
             note: string;
             createdAt: string;
@@ -7495,6 +7495,11 @@ export interface operations {
                      * @example replace-with-id
                      */
                     warehouseId: string;
+                    /**
+                     * @description Подтвердить количество без закупочной стоимости. Себестоимость партии уточняется.
+                     * @example false
+                     */
+                    allowUnvalued?: boolean;
                     lines: {
                         /**
                          * @description ID склада, на котором выполняется учёт.

@@ -14764,6 +14764,13 @@
                     ],
                     "description": "ID склада, на котором выполняется учёт."
                   },
+                  "allowUnvalued": {
+                    "type": "boolean",
+                    "examples": [
+                      false
+                    ],
+                    "description": "Подтвердить количество без закупочной стоимости. Себестоимость партии уточняется."
+                  },
                   "lines": {
                     "type": "array",
                     "items": {
@@ -26979,7 +26986,7 @@
             "description": "Количество товара в его единице измерения."
           },
           "unitCost": {
-            "type": "number",
+            "$ref": "#/components/schemas/Nullable%3Cnumber%3E",
             "description": "Стоимость единицы партии в основных денежных единицах."
           },
           "supplier": {
@@ -27049,7 +27056,7 @@
             "description": "Количество товара в его единице измерения."
           },
           "amount": {
-            "type": "number"
+            "$ref": "#/components/schemas/Nullable%3Cnumber%3E"
           },
           "reference": {
             "$ref": "#/components/schemas/Nullable%3Cstring%3E"
