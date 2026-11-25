@@ -28307,7 +28307,9 @@
         "enum": [
           "all",
           "published",
-          "unpublished"
+          "unpublished",
+          "used",
+          "unused"
         ]
       },
       "ResourceCondition": {

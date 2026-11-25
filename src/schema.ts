@@ -2803,7 +2803,7 @@ export interface components {
             } | null;
         };
         /** @enum {string} */
-        CatalogPublicationFilter: "all" | "published" | "unpublished";
+        CatalogPublicationFilter: "all" | "published" | "unpublished" | "used" | "unused";
         ResourceCondition: {
             /** @description ID записи в этом пространстве; берите из ответа API. */
             id: string;
