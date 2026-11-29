@@ -28,6 +28,34 @@ incompatible with this SDK`. Перед установкой проверьте 
 собран локально; установка опубликованного 0.2.0 не добавит новые методы.
 Публичный контракт содержит 66 операций, генерируемые сигнатуры — docs/methods.md.
 
+## Метрики доступности прокси в браузере
+
+В исходной версии `0.3.0-proxy-monitoring.20261129.1` метод
+`collectProxyVisit` проверяет небольшие HTTPS-изображения на разных
+сетевых маршрутах. Для каждой проверки он передаёт результат и время
+в собственную точку сбора сайта. Входной маршрут страницы передаёт
+веб-сервер. Клиентской сессией или API-токеном Склада метод не пользуется.
+
+```ts
+import { collectProxyVisit } from "@bistrysklad/sdk";
+
+void collectProxyVisit({
+  site: "shop",
+  ingress: document.querySelector<HTMLElement>("[data-ingress]")?.dataset.ingress ?? "unknown",
+  probes: {
+    origin: "https://probe-origin.example.com/reach.png",
+    proxy1: "https://probe-proxy1.example.com/reach.png",
+  },
+  reportUrl: "/_proxy/report",
+}).catch(() => {});
+```
+
+Для каждого маршрута нужен свой HTTPS-адрес с действующим сертификатом,
+изображением без кэша и разрешённым CORS. Точка сбора принимает POST
+`text/plain` с JSON `{day,id,ingress,probes}` на том же origin, что и сайт.
+При доступном браузерном хранилище успешный замер выполняется один раз в сутки
+UTC на сайт. Случайный идентификатор обновляется ежедневно.
+
 ## Установка и первый запрос
 
 ```sh

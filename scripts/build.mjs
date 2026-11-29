@@ -40,6 +40,7 @@ for (const name of [
   "metadata",
   "events",
   "event-protocol",
+  "proxy-monitoring",
   "node",
 ]) {
   const content = (await readFile(`dist/${name}.d.ts`, "utf8")).replaceAll(

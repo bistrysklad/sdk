@@ -44,3 +44,6 @@ export type {
   CatalogResourceQuery,
   CatalogFieldKey,
 } from "./resource-query.js";
+
+export { collectProxyVisit } from "./proxy-monitoring.js";
+export type { ProxyVisitOptions, ProxyProbeResult } from "./proxy-monitoring.js";
