@@ -29,6 +29,9 @@
 | `sklad.procurement.create()` | `POST /api/v1/procurement/documents` | result + revision в minimal |
 | `sklad.procurement.update()` | `PATCH /api/v1/procurement/documents/{documentId}` | result + revision в minimal |
 | `sklad.procurement.status()` | `PATCH /api/v1/procurement/documents/{documentId}/status` | result + revision в minimal |
+| `sklad.procurementImports.retry()` | `POST /api/v1/procurement/imports/{importId}/recognize` | result + revision в minimal |
+| `sklad.procurementImports.matches()` | `POST /api/v1/procurement/imports/{importId}/matches` | result + revision в minimal |
+| `sklad.procurementImports.get()` | `GET /api/v1/procurement/imports/{importId}` | Ресурс / страница |
 | `sklad.orders.create()` | `POST /api/v1/orders` | result + revision в minimal |
 | `sklad.orders.status()` | `PATCH /api/v1/orders/{orderId}/status` | result + revision в minimal |
 | `sklad.orders.reserve()` | `PATCH /api/v1/orders/{orderId}/reservation` | result + revision в minimal |
@@ -37,14 +40,22 @@
 | `sklad.salesWorkflows.cvetiSetup()` | `POST /api/v1/sales-workflows/cveti` | result + revision в minimal |
 | `sklad.orders.reopen()` | `POST /api/v1/orders/{orderId}/reopen` | result + revision в minimal |
 | `sklad.orders.transition()` | `PATCH /api/v1/orders/{orderId}/transition` | result + revision в minimal |
+| `sklad.stock.packagingRates()` | `POST /api/v1/stock/order-packaging/{id}/rates` | result + revision в minimal |
+| `sklad.stock.packagingSave()` | `PATCH /api/v1/stock/order-packaging/{id}` | result + revision в minimal |
+| `sklad.stock.packagingGet()` | `GET /api/v1/stock/order-packaging/{id}` | result + revision в minimal |
+| `sklad.stock.packagingConsume()` | `POST /api/v1/stock/order-packaging/{id}/consume` | result + revision в minimal |
 | `sklad.stock.inventory()` | `POST /api/v1/stock/inventory` | result + revision в minimal |
 | `sklad.stock.observe()` | `POST /api/v1/stock/inventory/observe` | result + revision в minimal |
 | `sklad.stock.adjustment()` | `POST /api/v1/stock/adjustment` | result + revision в minimal |
 | `sklad.stock.writeoffReasons()` | `GET /api/v1/stock/writeoff-reasons` | Ресурс / страница |
 | `sklad.stock.writeoff()` | `POST /api/v1/stock/writeoff` | result + revision в minimal |
 | `sklad.stock.inventories()` | `GET /api/v1/stock/inventories` | Ресурс / страница |
+| `sklad.stock.packagingProducts()` | `GET /api/v1/stock/order-packaging-products` | result + revision в minimal |
+| `sklad.stock.packagingList()` | `GET /api/v1/stock/order-packaging` | result + revision в minimal |
 | `sklad.catalog.list()` | `GET /api/v1/catalog` | Ресурс / страница |
 | `sklad.images.get()` | `GET /api/v1/images/{imageId}` | Ресурс / страница |
+| `sklad.procurementImports.create()` | `POST /api/v1/procurement/imports` | result + revision в minimal |
+| `sklad.procurementImports.suggestions()` | `GET /api/v1/procurement/imports/{importId}/suggestions` | Ресурс / страница |
 | `sklad.productImages.create()` | `POST /api/v1/products/{productId}/images` | result + revision в minimal |
 | `sklad.workspace.products.export()` | `GET /api/v1/workspace/products/export` | Ресурс / страница |
 | `sklad.workspace.products.list()` | `GET /api/v1/workspace/products` | Ресурс / страница |

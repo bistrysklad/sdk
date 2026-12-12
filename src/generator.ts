@@ -109,6 +109,11 @@ type Query<I extends keyof operations> = operations[I]["parameters"]["query"];
     get_audit: ["audit", "list"],
     get_external_links: ["externalLinks", "find"],
     get_images_imageId_: ["images", "get"],
+    get_procurement_imports_importId_: ["procurementImports", "get"],
+    get_procurement_imports_importId_suggestions: ["procurementImports", "suggestions"],
+    get_stock_order_packaging: ["stock", "packagingList"],
+    get_stock_order_packaging_id_: ["stock", "packagingGet"],
+    get_stock_order_packaging_products: ["stock", "packagingProducts"],
     get_procurement_imports: ["procurementImports", "list"],
     get_procurement_imports_importId_file: ["procurementImports", "download"],
   };

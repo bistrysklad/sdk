@@ -1,5 +1,11 @@
 ## 0.3.0-limits-ui.20261121.1 — 2026-11-21
 
+## 0.3.0-warehouse.20261212.1
+
+- CLI снова генерирует типы пространства из действующего API.
+- Добавлены методы распознавания накладных, сопоставления позиций и учёта упаковки заказов.
+
+
 - Optional delivery restriction windows in salesLimits.availability: inclusive dates, remaining capacity, per-order cap and stable rule key.
 - Existing canOrder and dateRequired semantics remain compatible; server transactions enforce all applicable limits.
 - Local package candidate; not published to the npm registry.

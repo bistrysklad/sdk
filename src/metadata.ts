@@ -150,6 +150,24 @@ export const metadata = {
     binary: false,
     "x-sdk-command": true,
   },
+  "procurement_import.retry": {
+    method: "post",
+    path: "/api/v1/procurement/imports/{importId}/recognize",
+    binary: false,
+    "x-sdk-command": true,
+  },
+  "procurement_import.matches": {
+    method: "post",
+    path: "/api/v1/procurement/imports/{importId}/matches",
+    binary: false,
+    "x-sdk-command": true,
+  },
+  get_procurement_imports_importId_: {
+    method: "get",
+    path: "/api/v1/procurement/imports/{importId}",
+    binary: false,
+    "x-sdk-command": false,
+  },
   "order.create": {
     method: "post",
     path: "/api/v1/orders",
@@ -198,6 +216,30 @@ export const metadata = {
     binary: false,
     "x-sdk-command": true,
   },
+  "stock.packaging_rates": {
+    method: "post",
+    path: "/api/v1/stock/order-packaging/{id}/rates",
+    binary: false,
+    "x-sdk-command": true,
+  },
+  "stock.packaging_save": {
+    method: "patch",
+    path: "/api/v1/stock/order-packaging/{id}",
+    binary: false,
+    "x-sdk-command": true,
+  },
+  get_stock_order_packaging_id_: {
+    method: "get",
+    path: "/api/v1/stock/order-packaging/{id}",
+    binary: false,
+    "x-sdk-command": true,
+  },
+  "stock.packaging_consume": {
+    method: "post",
+    path: "/api/v1/stock/order-packaging/{id}/consume",
+    binary: false,
+    "x-sdk-command": true,
+  },
   "stock.inventory": {
     method: "post",
     path: "/api/v1/stock/inventory",
@@ -234,6 +276,18 @@ export const metadata = {
     binary: false,
     "x-sdk-command": false,
   },
+  get_stock_order_packaging_products: {
+    method: "get",
+    path: "/api/v1/stock/order-packaging-products",
+    binary: false,
+    "x-sdk-command": true,
+  },
+  get_stock_order_packaging: {
+    method: "get",
+    path: "/api/v1/stock/order-packaging",
+    binary: false,
+    "x-sdk-command": true,
+  },
   get_catalog: {
     method: "get",
     path: "/api/v1/catalog",
@@ -243,6 +297,18 @@ export const metadata = {
   get_images_imageId_: {
     method: "get",
     path: "/api/v1/images/{imageId}",
+    binary: false,
+    "x-sdk-command": false,
+  },
+  "procurement_import.create": {
+    method: "post",
+    path: "/api/v1/procurement/imports",
+    binary: true,
+    "x-sdk-command": true,
+  },
+  get_procurement_imports_importId_suggestions: {
+    method: "get",
+    path: "/api/v1/procurement/imports/{importId}/suggestions",
     binary: false,
     "x-sdk-command": false,
   },

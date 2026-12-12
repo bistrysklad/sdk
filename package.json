@@ -1,6 +1,6 @@
 {
   "name": "@bistrysklad/sdk",
-  "version": "0.3.0-proxy-monitoring.20261129.1",
+  "version": "0.3.0-warehouse.20261212.1",
   "description": "Typed client and company schema generator for Bistry Sklad",
   "type": "module",
   "license": "MIT",
@@ -69,7 +69,8 @@
   },
   "publishConfig": {
     "access": "public",
-    "registry": "https://registry.npmjs.org"
+    "registry": "https://registry.npmjs.org",
+    "tag": "next"
   },
   "keywords": [
     "inventory",

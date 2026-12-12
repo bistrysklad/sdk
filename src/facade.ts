@@ -400,6 +400,81 @@ export function createBistryskladClient<
           SdkResponse<S, "get_external_links", M>
         >,
     },
+    procurementImports: {
+      retry: (
+        importId: string,
+        options?: CallOptions,
+      ): Promise<SdkResponse<S, "procurement_import.retry", M>> =>
+        invoke(
+          "procurement_import.retry",
+          { importId },
+          {},
+          undefined,
+          options,
+        ) as Promise<SdkResponse<S, "procurement_import.retry", M>>,
+      matches: (
+        importId: string,
+        body: SdkBody<S, "procurement_import.matches">,
+        options?: CallOptions,
+      ): Promise<SdkResponse<S, "procurement_import.matches", M>> =>
+        invoke(
+          "procurement_import.matches",
+          { importId },
+          body,
+          undefined,
+          options,
+        ) as Promise<SdkResponse<S, "procurement_import.matches", M>>,
+      get: (
+        importId: string,
+        options?: CallOptions,
+      ): Promise<SdkResponse<S, "get_procurement_imports_importId_", M>> =>
+        invoke(
+          "get_procurement_imports_importId_",
+          { importId },
+          undefined,
+          undefined,
+          options,
+        ) as Promise<SdkResponse<S, "get_procurement_imports_importId_", M>>,
+      create: (
+        body: SdkBody<S, "procurement_import.create">,
+        options: CallOptions & {
+          contentType:
+            | "image/jpeg"
+            | "image/png"
+            | "image/webp"
+            | "application/pdf"
+            | "application/vnd.ms-excel"
+            | "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+            | "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            | "text/csv"
+            | "text/tab-separated-values"
+            | "text/plain";
+        },
+      ): Promise<SdkResponse<S, "procurement_import.create", M>> =>
+        invoke(
+          "procurement_import.create",
+          {},
+          body,
+          undefined,
+          options,
+        ) as Promise<SdkResponse<S, "procurement_import.create", M>>,
+      suggestions: (
+        importId: string,
+        query: SdkQuery<"get_procurement_imports_importId_suggestions">,
+        options?: CallOptions,
+      ): Promise<
+        SdkResponse<S, "get_procurement_imports_importId_suggestions", M>
+      > =>
+        invoke(
+          "get_procurement_imports_importId_suggestions",
+          { importId },
+          undefined,
+          query,
+          options,
+        ) as Promise<
+          SdkResponse<S, "get_procurement_imports_importId_suggestions", M>
+        >,
+    },
     orders: {
       create: (
         body: SdkBody<S, "order.create">,
@@ -484,6 +559,54 @@ export function createBistryskladClient<
         ) as Promise<SdkResponse<S, "sales_workflow.cveti_setup", M>>,
     },
     stock: {
+      packagingRates: (
+        id: string,
+        body: SdkBody<S, "stock.packaging_rates">,
+        options?: CallOptions,
+      ): Promise<SdkResponse<S, "stock.packaging_rates", M>> =>
+        invoke(
+          "stock.packaging_rates",
+          { id },
+          body,
+          undefined,
+          options,
+        ) as Promise<SdkResponse<S, "stock.packaging_rates", M>>,
+      packagingSave: (
+        id: string,
+        body: SdkBody<S, "stock.packaging_save">,
+        options?: CallOptions,
+      ): Promise<SdkResponse<S, "stock.packaging_save", M>> =>
+        invoke(
+          "stock.packaging_save",
+          { id },
+          body,
+          undefined,
+          options,
+        ) as Promise<SdkResponse<S, "stock.packaging_save", M>>,
+      packagingGet: (
+        id: string,
+        query: SdkQuery<"get_stock_order_packaging_id_">,
+        options?: CallOptions,
+      ): Promise<SdkResponse<S, "get_stock_order_packaging_id_", M>> =>
+        invoke(
+          "get_stock_order_packaging_id_",
+          { id },
+          undefined,
+          query,
+          options,
+        ) as Promise<SdkResponse<S, "get_stock_order_packaging_id_", M>>,
+      packagingConsume: (
+        id: string,
+        body: SdkBody<S, "stock.packaging_consume">,
+        options?: CallOptions,
+      ): Promise<SdkResponse<S, "stock.packaging_consume", M>> =>
+        invoke(
+          "stock.packaging_consume",
+          { id },
+          body,
+          undefined,
+          options,
+        ) as Promise<SdkResponse<S, "stock.packaging_consume", M>>,
       inventory: (
         body: SdkBody<S, "stock.inventory">,
         options?: CallOptions,
@@ -532,6 +655,28 @@ export function createBistryskladClient<
           undefined,
           options,
         ) as Promise<SdkResponse<S, "get_stock_inventories", M>>,
+      packagingProducts: (
+        query: SdkQuery<"get_stock_order_packaging_products">,
+        options?: CallOptions,
+      ): Promise<SdkResponse<S, "get_stock_order_packaging_products", M>> =>
+        invoke(
+          "get_stock_order_packaging_products",
+          {},
+          undefined,
+          query,
+          options,
+        ) as Promise<SdkResponse<S, "get_stock_order_packaging_products", M>>,
+      packagingList: (
+        query: SdkQuery<"get_stock_order_packaging">,
+        options?: CallOptions,
+      ): Promise<SdkResponse<S, "get_stock_order_packaging", M>> =>
+        invoke(
+          "get_stock_order_packaging",
+          {},
+          undefined,
+          query,
+          options,
+        ) as Promise<SdkResponse<S, "get_stock_order_packaging", M>>,
     },
     catalog: {
       list: (

@@ -641,6 +641,94 @@ export interface paths {
         patch: operations["procurement.status"];
         trace?: never;
     };
+    "/api/v1/procurement/imports/{importId}/recognize": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Повторить локальное распознавание файла
+         * @description Повторить локальное распознавание файла
+         *
+         *     Заказы поставщикам, документы закупки, распознавание файлов и платежи. Создание черновика само по себе не проводит документ; движение зависит от его вида и подтверждённого статуса.
+         *
+         *     Команда подтверждается серверной транзакцией. Передайте Idempotency-Key: повтор с тем же телом и URL возвращает сохранённый результат. Ответ токену содержит result и revision; полное состояние пространства не возвращается.
+         *
+         *     Передайте Authorization: Bearer <API_TOKEN>. Все ID и связанные записи должны принадлежать этому пространству.
+         *
+         *     Доступно токену для чтения. Изменения настроек, справочников и складских документов выполняются в кабинете.
+         *
+         *     После окончания бесплатного месяца API-токены приостановлены (402 TRIAL_EXPIRED). Кабинет доступен для просмотра и экспорта; новые изменения требуют платного тарифа.
+         */
+        post: operations["procurement_import.retry"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/procurement/imports/{importId}/matches": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Запомнить проверенные товары поставщика без создания складского документа
+         * @description Запомнить проверенные товары поставщика без создания складского документа
+         *
+         *     Заказы поставщикам, документы закупки, распознавание файлов и платежи. Создание черновика само по себе не проводит документ; движение зависит от его вида и подтверждённого статуса.
+         *
+         *     Команда подтверждается серверной транзакцией. Передайте Idempotency-Key: повтор с тем же телом и URL возвращает сохранённый результат. Ответ токену содержит result и revision; полное состояние пространства не возвращается.
+         *
+         *     Передайте Authorization: Bearer <API_TOKEN>. Все ID и связанные записи должны принадлежать этому пространству.
+         *
+         *     Доступно токену для чтения. Изменения настроек, справочников и складских документов выполняются в кабинете.
+         *
+         *     После окончания бесплатного месяца API-токены приостановлены (402 TRIAL_EXPIRED). Кабинет доступен для просмотра и экспорта; новые изменения требуют платного тарифа.
+         */
+        post: operations["procurement_import.matches"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/procurement/imports/{importId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Результат распознавания накладной
+         * @description Результат распознавания накладной
+         *
+         *     Заказы поставщикам, документы закупки, распознавание файлов и платежи. Создание черновика само по себе не проводит документ; движение зависит от его вида и подтверждённого статуса.
+         *
+         *     Передайте Authorization: Bearer <API_TOKEN>. Все ID и связанные записи должны принадлежать этому пространству.
+         *
+         *     Доступно токену для чтения. Изменения настроек, справочников и складских документов выполняются в кабинете.
+         *
+         *     После окончания бесплатного месяца API-токены приостановлены (402 TRIAL_EXPIRED). Кабинет доступен для просмотра и экспорта; новые изменения требуют платного тарифа.
+         */
+        get: operations["get_procurement_imports_importId_"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/orders": {
         parameters: {
             query?: never;
@@ -881,6 +969,110 @@ export interface paths {
         patch: operations["order.transition"];
         trace?: never;
     };
+    "/api/v1/stock/order-packaging/{id}/rates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Применить нормы к выполненному заказу
+         * @description Применить нормы к выполненному заказу
+         *
+         *     Приёмка увеличивает физический остаток, списание уменьшает его, перемещение переносит товар между складами. Резерв уменьшает доступное количество, сохраняя физический остаток.
+         *
+         *     Команда подтверждается серверной транзакцией. Передайте Idempotency-Key: повтор с тем же телом и URL возвращает сохранённый результат. Ответ токену содержит result и revision; полное состояние пространства не возвращается.
+         *
+         *     Передайте Authorization: Bearer <API_TOKEN>. Все ID и связанные записи должны принадлежать этому пространству.
+         *
+         *     Доступно токену для чтения. Изменения настроек, справочников и складских документов выполняются в кабинете.
+         *
+         *     После окончания бесплатного месяца API-токены приостановлены (402 TRIAL_EXPIRED). Кабинет доступен для просмотра и экспорта; новые изменения требуют платного тарифа.
+         */
+        post: operations["stock.packaging_rates"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/stock/order-packaging/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Упаковка одного заказа
+         * @description Упаковка одного заказа
+         *
+         *     Приёмка увеличивает физический остаток, списание уменьшает его, перемещение переносит товар между складами. Резерв уменьшает доступное количество, сохраняя физический остаток.
+         *
+         *     Команда подтверждается серверной транзакцией. Передайте Idempotency-Key: повтор с тем же телом и URL возвращает сохранённый результат. Ответ токену содержит result и revision; полное состояние пространства не возвращается.
+         *
+         *     Передайте Authorization: Bearer <API_TOKEN>. Все ID и связанные записи должны принадлежать этому пространству.
+         *
+         *     Доступно токену для чтения. Изменения настроек, справочников и складских документов выполняются в кабинете.
+         *
+         *     После окончания бесплатного месяца API-токены приостановлены (402 TRIAL_EXPIRED). Кабинет доступен для просмотра и экспорта; новые изменения требуют платного тарифа.
+         */
+        get: operations["get_stock_order_packaging_id_"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Сохранить упаковку заказа
+         * @description Сохранить упаковку заказа
+         *
+         *     Приёмка увеличивает физический остаток, списание уменьшает его, перемещение переносит товар между складами. Резерв уменьшает доступное количество, сохраняя физический остаток.
+         *
+         *     Команда подтверждается серверной транзакцией. Передайте Idempotency-Key: повтор с тем же телом и URL возвращает сохранённый результат. Ответ токену содержит result и revision; полное состояние пространства не возвращается.
+         *
+         *     Передайте Authorization: Bearer <API_TOKEN>. Все ID и связанные записи должны принадлежать этому пространству.
+         *
+         *     Доступно токену для чтения. Изменения настроек, справочников и складских документов выполняются в кабинете.
+         *
+         *     После окончания бесплатного месяца API-токены приостановлены (402 TRIAL_EXPIRED). Кабинет доступен для просмотра и экспорта; новые изменения требуют платного тарифа.
+         */
+        patch: operations["stock.packaging_save"];
+        trace?: never;
+    };
+    "/api/v1/stock/order-packaging/{id}/consume": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Списать упаковку заказа по FIFO
+         * @description Списать упаковку заказа по FIFO
+         *
+         *     Приёмка увеличивает физический остаток, списание уменьшает его, перемещение переносит товар между складами. Резерв уменьшает доступное количество, сохраняя физический остаток.
+         *
+         *     Команда подтверждается серверной транзакцией. Передайте Idempotency-Key: повтор с тем же телом и URL возвращает сохранённый результат. Ответ токену содержит result и revision; полное состояние пространства не возвращается.
+         *
+         *     Передайте Authorization: Bearer <API_TOKEN>. Все ID и связанные записи должны принадлежать этому пространству.
+         *
+         *     Доступно токену для чтения. Изменения настроек, справочников и складских документов выполняются в кабинете.
+         *
+         *     После окончания бесплатного месяца API-токены приостановлены (402 TRIAL_EXPIRED). Кабинет доступен для просмотра и экспорта; новые изменения требуют платного тарифа.
+         */
+        post: operations["stock.packaging_consume"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/stock/inventory": {
         parameters: {
             query?: never;
@@ -1057,6 +1249,66 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/stock/order-packaging-products": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Расходники для упаковки
+         * @description Расходники для упаковки
+         *
+         *     Приёмка увеличивает физический остаток, списание уменьшает его, перемещение переносит товар между складами. Резерв уменьшает доступное количество, сохраняя физический остаток.
+         *
+         *     Команда подтверждается серверной транзакцией. Передайте Idempotency-Key: повтор с тем же телом и URL возвращает сохранённый результат. Ответ токену содержит result и revision; полное состояние пространства не возвращается.
+         *
+         *     Передайте Authorization: Bearer <API_TOKEN>. Все ID и связанные записи должны принадлежать этому пространству.
+         *
+         *     Доступно токену для чтения. Изменения настроек, справочников и складских документов выполняются в кабинете.
+         *
+         *     После окончания бесплатного месяца API-токены приостановлены (402 TRIAL_EXPIRED). Кабинет доступен для просмотра и экспорта; новые изменения требуют платного тарифа.
+         */
+        get: operations["get_stock_order_packaging_products"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/stock/order-packaging": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Упаковка заказов
+         * @description Упаковка заказов
+         *
+         *     Приёмка увеличивает физический остаток, списание уменьшает его, перемещение переносит товар между складами. Резерв уменьшает доступное количество, сохраняя физический остаток.
+         *
+         *     Команда подтверждается серверной транзакцией. Передайте Idempotency-Key: повтор с тем же телом и URL возвращает сохранённый результат. Ответ токену содержит result и revision; полное состояние пространства не возвращается.
+         *
+         *     Передайте Authorization: Bearer <API_TOKEN>. Все ID и связанные записи должны принадлежать этому пространству.
+         *
+         *     Доступно токену для чтения. Изменения настроек, справочников и складских документов выполняются в кабинете.
+         *
+         *     После окончания бесплатного месяца API-токены приостановлены (402 TRIAL_EXPIRED). Кабинет доступен для просмотра и экспорта; новые изменения требуют платного тарифа.
+         */
+        get: operations["get_stock_order_packaging"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/catalog": {
         parameters: {
             query?: never;
@@ -1105,6 +1357,64 @@ export interface paths {
          *     После окончания бесплатного месяца API-токены приостановлены (402 TRIAL_EXPIRED). Кабинет доступен для просмотра и экспорта; новые изменения требуют платного тарифа.
          */
         get: operations["get_images_imageId_"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/procurement/imports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Загрузить файл закупки для распознавания OpenAI и ручной проверки
+         * @description Загрузить файл закупки для распознавания OpenAI и ручной проверки
+         *
+         *     Заказы поставщикам, документы закупки, распознавание файлов и платежи. Создание черновика само по себе не проводит документ; движение зависит от его вида и подтверждённого статуса.
+         *
+         *     Команда подтверждается серверной транзакцией. Передайте Idempotency-Key: повтор с тем же телом и URL возвращает сохранённый результат. Ответ токену содержит result и revision; полное состояние пространства не возвращается.
+         *
+         *     Передайте Authorization: Bearer <API_TOKEN>. Все ID и связанные записи должны принадлежать этому пространству.
+         *
+         *     Доступно токену для чтения. Изменения настроек, справочников и складских документов выполняются в кабинете.
+         *
+         *     После окончания бесплатного месяца API-токены приостановлены (402 TRIAL_EXPIRED). Кабинет доступен для просмотра и экспорта; новые изменения требуют платного тарифа.
+         */
+        post: operations["procurement_import.create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/procurement/imports/{importId}/suggestions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Подтверждённые товары поставщика для строк накладной
+         * @description Подтверждённые товары поставщика для строк накладной
+         *
+         *     Заказы поставщикам, документы закупки, распознавание файлов и платежи. Создание черновика само по себе не проводит документ; движение зависит от его вида и подтверждённого статуса.
+         *
+         *     Передайте Authorization: Bearer <API_TOKEN>. Все ID и связанные записи должны принадлежать этому пространству.
+         *
+         *     Доступно токену для чтения. Изменения настроек, справочников и складских документов выполняются в кабинете.
+         *
+         *     После окончания бесплатного месяца API-токены приостановлены (402 TRIAL_EXPIRED). Кабинет доступен для просмотра и экспорта; новые изменения требуют платного тарифа.
+         */
+        get: operations["get_procurement_imports_importId_suggestions"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2028,6 +2338,80 @@ export interface components {
             externalId: string;
             internalId: string;
         };
+        ImportResult: {
+            /** @description ID записи в этом пространстве; берите из ответа API. */
+            id: string;
+            status: string;
+            duplicate?: boolean;
+        };
+        ProcurementImport: {
+            /** @description ID записи в этом пространстве; берите из ответа API. */
+            id: components["schemas"]["EntityId"];
+            fileName: string;
+            mimeType: string;
+            byteSize: number;
+            status: string;
+            extraction: components["schemas"]["Extraction"] | null;
+            error: components["schemas"]["Nullable<string>"];
+            model: components["schemas"]["Nullable<string>"];
+            documentId: components["schemas"]["Nullable<EntityId>"];
+            attempts: number;
+            createdAt: string;
+            updatedAt: string;
+            recognition: components["schemas"]["RecognitionTiming"] | null;
+            fileUrl: string;
+        };
+        Extraction: {
+            supplierId: components["schemas"]["Nullable<EntityId>"];
+            calculatedTotal: number;
+            supplierName: components["schemas"]["Nullable<string>"];
+            supplierInn: components["schemas"]["Nullable<string>"];
+            reference: components["schemas"]["Nullable<string>"];
+            issuedAt: components["schemas"]["Nullable<string>"];
+            /** @description Общее число подходящих записей, а не размер страницы. */
+            total: components["schemas"]["Nullable<number>"];
+            lines: components["schemas"]["ExtractedLine"][];
+            evidence: components["schemas"]["Evidence"][];
+            warnings: string[];
+            recognition?: {
+                startedAt: string;
+                durationMs?: number;
+                model?: string;
+            };
+        };
+        "Nullable<EntityId>": components["schemas"]["EntityId"] | null;
+        "Nullable<string>": string | null;
+        "Nullable<number>": number | null;
+        ExtractedLine: {
+            unit?: components["schemas"]["Nullable<string>"];
+            lineTotal?: components["schemas"]["Nullable<number>"];
+            /** @description Название, введённое пользователем. */
+            name: components["schemas"]["Nullable<string>"];
+            /** @description Артикул товара. */
+            sku: components["schemas"]["Nullable<string>"];
+            barcode: components["schemas"]["Nullable<string>"];
+            /** @description Количество товара в его единице измерения. */
+            quantity: components["schemas"]["Nullable<number>"];
+            /** @description Стоимость единицы партии в основных денежных единицах. */
+            unitCost: components["schemas"]["Nullable<number>"];
+            vatRate: components["schemas"]["Nullable<number>"];
+            /** @description ID товара из каталога этого пространства. */
+            productId: components["schemas"]["Nullable<EntityId>"];
+        };
+        Evidence: {
+            field: string;
+            lineIndex: components["schemas"]["Nullable<number>"];
+            text: components["schemas"]["Nullable<string>"];
+            box?: number[] | null;
+        };
+        RecognitionTiming: {
+            startedAt: components["schemas"]["Nullable<string>"];
+            elapsedSeconds: components["schemas"]["Nullable<number>"];
+            estimatedRemainingSeconds: components["schemas"]["Nullable<number>"];
+            queuePosition: components["schemas"]["Nullable<number>"];
+            sampleCount: number;
+            estimateExceeded: boolean;
+        };
         OrderCreateResult: {
             /** @description ID записи в этом пространстве; берите из ответа API. */
             id: string;
@@ -2134,9 +2518,6 @@ export interface components {
         };
         /** @enum {string} */
         ProductKind: "product" | "variant" | "service" | "bundle";
-        "Nullable<string>": string | null;
-        "Nullable<number>": number | null;
-        "Nullable<EntityId>": components["schemas"]["EntityId"] | null;
         ProductPackage: {
             /** @description Название, введённое пользователем. */
             name: string;
@@ -2168,12 +2549,28 @@ export interface components {
         "Record<string,CustomValues>": {
             [key: string]: components["schemas"]["CustomValues"];
         };
+        SupplierProductMatches: {
+            lines: {
+                lineIndex: number;
+                candidates: {
+                    /** @description ID товара из каталога этого пространства. */
+                    productId: components["schemas"]["EntityId"];
+                    /** @description Название, введённое пользователем. */
+                    name: string;
+                    /** @description Артикул товара. */
+                    sku: string;
+                    kind: components["schemas"]["ProductKind"];
+                    confirmations: number;
+                }[];
+            }[];
+        };
         ResourcePage: {
             /** @enum {string} */
             resource: "products" | "orders" | "salesWorkflows" | "procurementDocuments" | "partners" | "warehouses" | "lots" | "movements";
             /** @description Версия сохранённых данных пространства; не используйте как курсор событий. */
             revision: string;
             ids: string[];
+            statusCounts?: components["schemas"]["OrderStatusCounts"];
             pagination: {
                 /** @description Размер страницы; допустимый диапазон указан в схеме этого метода. */
                 limit: number;
@@ -2194,6 +2591,14 @@ export interface components {
                 lots?: components["schemas"]["Lot"][];
                 movements?: components["schemas"]["Movement"][];
             };
+        };
+        OrderStatusCounts: {
+            unpaid?: number;
+            all: number;
+            active: number;
+            ready: number;
+            shipped: number;
+            cancelled: number;
         };
         IntegrationProduct: {
             /** @description ID записи в этом пространстве; берите из ответа API. */
@@ -2280,6 +2685,8 @@ export interface components {
             stockDeductStatus: "picking" | "ready" | "shipped";
             stockDeductedAt: components["schemas"]["Nullable<string>"];
             workflow: components["schemas"]["OrderWorkflow"];
+            /** @description Read-only fulfillment stage from the staff workspace or historical completion. */
+            executionStage?: components["schemas"]["OrderExecutionStage"];
             status: string;
             channel: string;
             createdAt: string;
@@ -2329,6 +2736,8 @@ export interface components {
         };
         /** @enum {string} */
         WorkflowAction: "reserve_full" | "reserve_available" | "release_reserve" | "deduct_stock" | "consume_assembly";
+        /** @enum {string} */
+        OrderExecutionStage: "pending" | "assembling" | "ready" | "handed_over" | "delivered" | "issued" | "cancelled" | "unpaid" | "completed";
         OrderItem: {
             /** @description ID товара из каталога этого пространства. */
             productId: components["schemas"]["EntityId"];
@@ -2778,6 +3187,11 @@ export interface components {
             /** @description Поисковая строка для выбранного ресурса. */
             q?: string;
             tab?: string;
+            /** @description Planned delivery in Moscow time. A preset or YYYY-MM-DD..YYYY-MM-DD. */
+            deliveryPeriod?: string;
+            statusCounts?: boolean;
+            /** @description Use the read-only fulfillment stage for sales filters and counts. */
+            executionStatus?: boolean;
             kind?: string;
             /** @description ID склада, на котором выполняется учёт. */
             warehouseId?: string;
@@ -4757,6 +5171,24 @@ export interface operations {
                 "application/json": {
                     /** @example false */
                     inventoryTracked?: boolean;
+                    consumable?: {
+                        /** @enum {string} */
+                        mode: "manual" | "automatic";
+                        aliases?: string[];
+                        /** @description Состав комплекта: товары и количество каждого компонента. */
+                        components?: {
+                            /**
+                             * @description ID товара из каталога этого пространства.
+                             * @example replace-with-id
+                             */
+                            productId: string;
+                            /**
+                             * @description Количество товара в его единице измерения.
+                             * @example 1
+                             */
+                            quantity: number;
+                        }[];
+                    } | null;
                     /**
                      * @description Артикул товара.
                      * @example SKU-001
@@ -5119,6 +5551,24 @@ export interface operations {
                 "application/json": {
                     /** @example false */
                     inventoryTracked?: boolean;
+                    consumable?: {
+                        /** @enum {string} */
+                        mode: "manual" | "automatic";
+                        aliases?: string[];
+                        /** @description Состав комплекта: товары и количество каждого компонента. */
+                        components?: {
+                            /**
+                             * @description ID товара из каталога этого пространства.
+                             * @example replace-with-id
+                             */
+                            productId: string;
+                            /**
+                             * @description Количество товара в его единице измерения.
+                             * @example 1
+                             */
+                            quantity: number;
+                        }[];
+                    } | null;
                     /**
                      * @description Артикул товара.
                      * @example SKU-001
@@ -6337,6 +6787,355 @@ export interface operations {
             };
         };
     };
+    "procurement_import.retry": {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Уникальный ключ команды (8–120 символов). Повтор с тем же ключом возвращает прежний ответ. */
+                "Idempotency-Key": string;
+                /** @description Токен всегда получает result + revision. Полное состояние пространства не возвращается. */
+                Prefer?: "return=minimal";
+                /** @description Company ID из сгенерированной схемы. Несовпадение отклоняется до записи данных. */
+                "X-Bistrysklad-Company"?: string;
+            };
+            path: {
+                /** @description ID связанной записи из ответа API этого пространства. */
+                importId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": Record<string, never>;
+            };
+        };
+        responses: {
+            /** @description Сохранённый результат команды и версия данных пространства (result + revision). */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        result: components["schemas"]["ImportResult"];
+                        /** @description Committed workspace revision, distinct from the event cursor */
+                        revision: string;
+                    };
+                };
+            };
+            /** @description Исправьте поля, типы и ID связей; повтор без исправления не помогает. */
+            400: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Проверьте токен и адрес сервера; получите действующий токен у владельца. */
+            401: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Кабинет доступен для просмотра и экспорта. API-токены и новые изменения доступны после подключения платного тарифа. Проверьте доступность нужной функции тарифу пространства. */
+            402: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Владелец включает запись товаров или работу с заказами в настройках токена. Закрытые методы кабинета недоступны любому обычному токену. Проверьте пару токена и сгенерированной схемы компании. Для действий владельца используйте приложение и его сессию. */
+            403: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Проверьте ID и пространство; запись могла быть удалена. */
+            404: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Перечитайте запись и устраните конфликт перед новой командой. Одна логическая команда использует неизменный ключ и тело; для изменённой команды создайте новый ключ. */
+            409: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Уменьшите размер тела или файла; допустимый формат и размер указаны в описании загрузки. */
+            413: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Снизьте параллельность обращений пространства и повторите после Retry-After. Повторите после Retry-After с тем же ключом команды; избегайте неограниченных повторов. */
+            429: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    "procurement_import.matches": {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Уникальный ключ команды (8–120 символов). Повтор с тем же ключом возвращает прежний ответ. */
+                "Idempotency-Key": string;
+                /** @description Токен всегда получает result + revision. Полное состояние пространства не возвращается. */
+                Prefer?: "return=minimal";
+                /** @description Company ID из сгенерированной схемы. Несовпадение отклоняется до записи данных. */
+                "X-Bistrysklad-Company"?: string;
+            };
+            path: {
+                /** @description ID связанной записи из ответа API этого пространства. */
+                importId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /**
+                     * @description ID товара из каталога этого пространства.
+                     * @example replace-with-id
+                     */
+                    supplierId: string;
+                    lines: {
+                        /** @example 0 */
+                        importLineIndex: number;
+                        /**
+                         * @description ID товара из каталога этого пространства.
+                         * @example replace-with-id
+                         */
+                        productId: string;
+                    }[];
+                };
+            };
+        };
+        responses: {
+            /** @description Сохранённый результат команды и версия данных пространства (result + revision). */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        result: components["schemas"]["IdResult"];
+                        /** @description Committed workspace revision, distinct from the event cursor */
+                        revision: string;
+                    };
+                };
+            };
+            /** @description Исправьте поля, типы и ID связей; повтор без исправления не помогает. */
+            400: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Проверьте токен и адрес сервера; получите действующий токен у владельца. */
+            401: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Кабинет доступен для просмотра и экспорта. API-токены и новые изменения доступны после подключения платного тарифа. Проверьте доступность нужной функции тарифу пространства. */
+            402: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Владелец включает запись товаров или работу с заказами в настройках токена. Закрытые методы кабинета недоступны любому обычному токену. Проверьте пару токена и сгенерированной схемы компании. Для действий владельца используйте приложение и его сессию. */
+            403: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Проверьте ID и пространство; запись могла быть удалена. */
+            404: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Перечитайте запись и устраните конфликт перед новой командой. Одна логическая команда использует неизменный ключ и тело; для изменённой команды создайте новый ключ. */
+            409: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Уменьшите размер тела или файла; допустимый формат и размер указаны в описании загрузки. */
+            413: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Снизьте параллельность обращений пространства и повторите после Retry-After. Повторите после Retry-After с тем же ключом команды; избегайте неограниченных повторов. */
+            429: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    get_procurement_imports_importId_: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Company ID из сгенерированной схемы. Несовпадение отклоняется до записи данных. */
+                "X-Bistrysklad-Company"?: string;
+            };
+            path: {
+                /** @description ID связанной записи из ответа API этого пространства. */
+                importId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Данные компании */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProcurementImport"];
+                };
+            };
+            /** @description Исправьте поля, типы и ID связей; повтор без исправления не помогает. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Проверьте токен и адрес сервера; получите действующий токен у владельца. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Бесплатный период завершён. Кабинет доступен для просмотра и экспорта. API-токены и новые изменения доступны после подключения платного тарифа. Проверьте доступность нужной функции тарифу пространства. */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Токен другой компании или запрет доступа. Владелец включает запись товаров или работу с заказами в настройках токена. Закрытые методы кабинета недоступны любому обычному токену. Проверьте пару токена и сгенерированной схемы компании. Для действий владельца используйте приложение и его сессию. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Проверьте ID и пространство; запись могла быть удалена. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Защита от чрезмерной нагрузки; повтор после Retry-After. Снизьте параллельность обращений пространства и повторите после Retry-After. Повторите после Retry-After с тем же ключом команды; избегайте неограниченных повторов. */
+            429: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
     "order.create": {
         parameters: {
             query?: never;
@@ -7476,6 +8275,513 @@ export interface operations {
             };
         };
     };
+    "stock.packaging_rates": {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Уникальный ключ команды (8–120 символов). Повтор с тем же ключом возвращает прежний ответ. */
+                "Idempotency-Key": string;
+                /** @description Токен всегда получает result + revision. Полное состояние пространства не возвращается. */
+                Prefer?: "return=minimal";
+                /** @description Company ID из сгенерированной схемы. Несовпадение отклоняется до записи данных. */
+                "X-Bistrysklad-Company"?: string;
+            };
+            path: {
+                /** @description ID записи в этом пространстве; берите из ответа API. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /**
+                     * @description ID склада, на котором выполняется учёт.
+                     * @example replace-with-id
+                     */
+                    warehouseId: string;
+                    /** @example УП-42 */
+                    reference: string;
+                    /** Format: date */
+                    fulfilledDay: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Сохранённый результат команды и версия данных пространства (result + revision). */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        result: components["schemas"]["IdResult"];
+                        /** @description Committed workspace revision, distinct from the event cursor */
+                        revision: string;
+                    };
+                };
+            };
+            /** @description Исправьте поля, типы и ID связей; повтор без исправления не помогает. */
+            400: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Проверьте токен и адрес сервера; получите действующий токен у владельца. */
+            401: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Кабинет доступен для просмотра и экспорта. API-токены и новые изменения доступны после подключения платного тарифа. Проверьте доступность нужной функции тарифу пространства. */
+            402: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Владелец включает запись товаров или работу с заказами в настройках токена. Закрытые методы кабинета недоступны любому обычному токену. Проверьте пару токена и сгенерированной схемы компании. Для действий владельца используйте приложение и его сессию. */
+            403: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Проверьте ID и пространство; запись могла быть удалена. */
+            404: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Перечитайте запись и устраните конфликт перед новой командой. Одна логическая команда использует неизменный ключ и тело; для изменённой команды создайте новый ключ. */
+            409: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Уменьшите размер тела или файла; допустимый формат и размер указаны в описании загрузки. */
+            413: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Снизьте параллельность обращений пространства и повторите после Retry-After. Повторите после Retry-After с тем же ключом команды; избегайте неограниченных повторов. */
+            429: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    get_stock_order_packaging_id_: {
+        parameters: {
+            query: {
+                /** @description ID склада, на котором выполняется учёт. */
+                warehouseId: string;
+            };
+            header?: {
+                /** @description Токен всегда получает result + revision. Полное состояние пространства не возвращается. */
+                Prefer?: "return=minimal";
+                /** @description Company ID из сгенерированной схемы. Несовпадение отклоняется до записи данных. */
+                "X-Bistrysklad-Company"?: string;
+            };
+            path: {
+                /** @description ID записи в этом пространстве; берите из ответа API. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Сохранённый результат команды и версия данных пространства (result + revision). */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        result: components["schemas"]["IdResult"];
+                        /** @description Committed workspace revision, distinct from the event cursor */
+                        revision: string;
+                    };
+                };
+            };
+            /** @description Исправьте поля, типы и ID связей; повтор без исправления не помогает. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Проверьте токен и адрес сервера; получите действующий токен у владельца. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Бесплатный период завершён. Кабинет доступен для просмотра и экспорта. API-токены и новые изменения доступны после подключения платного тарифа. Проверьте доступность нужной функции тарифу пространства. */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Токен другой компании или запрет доступа. Владелец включает запись товаров или работу с заказами в настройках токена. Закрытые методы кабинета недоступны любому обычному токену. Проверьте пару токена и сгенерированной схемы компании. Для действий владельца используйте приложение и его сессию. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Проверьте ID и пространство; запись могла быть удалена. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Защита от чрезмерной нагрузки; повтор после Retry-After. Снизьте параллельность обращений пространства и повторите после Retry-After. Повторите после Retry-After с тем же ключом команды; избегайте неограниченных повторов. */
+            429: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    "stock.packaging_save": {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Уникальный ключ команды (8–120 символов). Повтор с тем же ключом возвращает прежний ответ. */
+                "Idempotency-Key": string;
+                /** @description Токен всегда получает result + revision. Полное состояние пространства не возвращается. */
+                Prefer?: "return=minimal";
+                /** @description Company ID из сгенерированной схемы. Несовпадение отклоняется до записи данных. */
+                "X-Bistrysklad-Company"?: string;
+            };
+            path: {
+                /** @description ID записи в этом пространстве; берите из ответа API. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /**
+                     * @description ID склада, на котором выполняется учёт.
+                     * @example replace-with-id
+                     */
+                    warehouseId: string;
+                    /** @example 0001 */
+                    reference: string;
+                    /** @example 0 */
+                    version: number;
+                    lines: {
+                        /**
+                         * @description ID склада, на котором выполняется учёт.
+                         * @example replace-with-id
+                         */
+                        productId: string;
+                        /**
+                         * @description Количество товара в его единице измерения.
+                         * @example 1
+                         */
+                        quantity: number;
+                    }[];
+                };
+            };
+        };
+        responses: {
+            /** @description Сохранённый результат команды и версия данных пространства (result + revision). */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        result: components["schemas"]["IdResult"];
+                        /** @description Committed workspace revision, distinct from the event cursor */
+                        revision: string;
+                    };
+                };
+            };
+            /** @description Исправьте поля, типы и ID связей; повтор без исправления не помогает. */
+            400: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Проверьте токен и адрес сервера; получите действующий токен у владельца. */
+            401: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Кабинет доступен для просмотра и экспорта. API-токены и новые изменения доступны после подключения платного тарифа. Проверьте доступность нужной функции тарифу пространства. */
+            402: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Владелец включает запись товаров или работу с заказами в настройках токена. Закрытые методы кабинета недоступны любому обычному токену. Проверьте пару токена и сгенерированной схемы компании. Для действий владельца используйте приложение и его сессию. */
+            403: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Проверьте ID и пространство; запись могла быть удалена. */
+            404: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Перечитайте запись и устраните конфликт перед новой командой. Одна логическая команда использует неизменный ключ и тело; для изменённой команды создайте новый ключ. */
+            409: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Уменьшите размер тела или файла; допустимый формат и размер указаны в описании загрузки. */
+            413: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Снизьте параллельность обращений пространства и повторите после Retry-After. Повторите после Retry-After с тем же ключом команды; избегайте неограниченных повторов. */
+            429: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    "stock.packaging_consume": {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Уникальный ключ команды (8–120 символов). Повтор с тем же ключом возвращает прежний ответ. */
+                "Idempotency-Key": string;
+                /** @description Токен всегда получает result + revision. Полное состояние пространства не возвращается. */
+                Prefer?: "return=minimal";
+                /** @description Company ID из сгенерированной схемы. Несовпадение отклоняется до записи данных. */
+                "X-Bistrysklad-Company"?: string;
+            };
+            path: {
+                /** @description ID записи в этом пространстве; берите из ответа API. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /**
+                     * @description ID склада, на котором выполняется учёт.
+                     * @example replace-with-id
+                     */
+                    warehouseId: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Сохранённый результат команды и версия данных пространства (result + revision). */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        result: components["schemas"]["IdResult"];
+                        /** @description Committed workspace revision, distinct from the event cursor */
+                        revision: string;
+                    };
+                };
+            };
+            /** @description Исправьте поля, типы и ID связей; повтор без исправления не помогает. */
+            400: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Проверьте токен и адрес сервера; получите действующий токен у владельца. */
+            401: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Кабинет доступен для просмотра и экспорта. API-токены и новые изменения доступны после подключения платного тарифа. Проверьте доступность нужной функции тарифу пространства. */
+            402: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Владелец включает запись товаров или работу с заказами в настройках токена. Закрытые методы кабинета недоступны любому обычному токену. Проверьте пару токена и сгенерированной схемы компании. Для действий владельца используйте приложение и его сессию. */
+            403: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Проверьте ID и пространство; запись могла быть удалена. */
+            404: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Перечитайте запись и устраните конфликт перед новой командой. Одна логическая команда использует неизменный ключ и тело; для изменённой команды создайте новый ключ. */
+            409: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Уменьшите размер тела или файла; допустимый формат и размер указаны в описании загрузки. */
+            413: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Снизьте параллельность обращений пространства и повторите после Retry-After. Повторите после Retry-After с тем же ключом команды; избегайте неограниченных повторов. */
+            429: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
     "stock.inventory": {
         parameters: {
             query?: never;
@@ -8212,6 +9518,182 @@ export interface operations {
             };
         };
     };
+    get_stock_order_packaging_products: {
+        parameters: {
+            query: {
+                /** @description ID склада, на котором выполняется учёт. */
+                warehouseId: string;
+            };
+            header?: {
+                /** @description Токен всегда получает result + revision. Полное состояние пространства не возвращается. */
+                Prefer?: "return=minimal";
+                /** @description Company ID из сгенерированной схемы. Несовпадение отклоняется до записи данных. */
+                "X-Bistrysklad-Company"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Сохранённый результат команды и версия данных пространства (result + revision). */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        result: components["schemas"]["IdResult"];
+                        /** @description Committed workspace revision, distinct from the event cursor */
+                        revision: string;
+                    };
+                };
+            };
+            /** @description Исправьте поля, типы и ID связей; повтор без исправления не помогает. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Проверьте токен и адрес сервера; получите действующий токен у владельца. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Бесплатный период завершён. Кабинет доступен для просмотра и экспорта. API-токены и новые изменения доступны после подключения платного тарифа. Проверьте доступность нужной функции тарифу пространства. */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Токен другой компании или запрет доступа. Владелец включает запись товаров или работу с заказами в настройках токена. Закрытые методы кабинета недоступны любому обычному токену. Проверьте пару токена и сгенерированной схемы компании. Для действий владельца используйте приложение и его сессию. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Проверьте ID и пространство; запись могла быть удалена. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Защита от чрезмерной нагрузки; повтор после Retry-After. Снизьте параллельность обращений пространства и повторите после Retry-After. Повторите после Retry-After с тем же ключом команды; избегайте неограниченных повторов. */
+            429: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    get_stock_order_packaging: {
+        parameters: {
+            query: {
+                /** @description ID склада, на котором выполняется учёт. */
+                warehouseId: string;
+            };
+            header?: {
+                /** @description Токен всегда получает result + revision. Полное состояние пространства не возвращается. */
+                Prefer?: "return=minimal";
+                /** @description Company ID из сгенерированной схемы. Несовпадение отклоняется до записи данных. */
+                "X-Bistrysklad-Company"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Сохранённый результат команды и версия данных пространства (result + revision). */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        result: components["schemas"]["IdResult"];
+                        /** @description Committed workspace revision, distinct from the event cursor */
+                        revision: string;
+                    };
+                };
+            };
+            /** @description Исправьте поля, типы и ID связей; повтор без исправления не помогает. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Проверьте токен и адрес сервера; получите действующий токен у владельца. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Бесплатный период завершён. Кабинет доступен для просмотра и экспорта. API-токены и новые изменения доступны после подключения платного тарифа. Проверьте доступность нужной функции тарифу пространства. */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Токен другой компании или запрет доступа. Владелец включает запись товаров или работу с заказами в настройках токена. Закрытые методы кабинета недоступны любому обычному токену. Проверьте пару токена и сгенерированной схемы компании. Для действий владельца используйте приложение и его сессию. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Проверьте ID и пространство; запись могла быть удалена. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Защита от чрезмерной нагрузки; повтор после Retry-After. Снизьте параллельность обращений пространства и повторите после Retry-After. Повторите после Retry-After с тем же ключом команды; избегайте неограниченных повторов. */
+            429: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
     get_catalog: {
         parameters: {
             query?: {
@@ -8414,6 +9896,202 @@ export interface operations {
                 headers: {
                     /** @description Пауза перед повтором при занятой обработке, в секундах. */
                     "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    "procurement_import.create": {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Значение параметра; тип и допустимые значения приведены ниже. */
+                "Idempotency-Key": string;
+                /** @description Значение параметра; тип и допустимые значения приведены ниже. */
+                "X-File-Name"?: string;
+                /** @description Токен всегда получает result + revision. Полное состояние пространства не возвращается. */
+                Prefer?: "return=minimal";
+                /** @description Company ID из сгенерированной схемы. Несовпадение отклоняется до записи данных. */
+                "X-Bistrysklad-Company"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "image/jpeg": string;
+                "image/png": string;
+                "image/webp": string;
+                "application/pdf": string;
+                "application/vnd.ms-excel": string;
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": string;
+                "application/vnd.openxmlformats-officedocument.wordprocessingml.document": string;
+                "text/csv": string;
+                "text/tab-separated-values": string;
+                "text/plain": string;
+            };
+        };
+        responses: {
+            /** @description Сохранённый результат команды и версия данных пространства (result + revision). */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        result: components["schemas"]["ImportResult"];
+                        /** @description Committed workspace revision, distinct from the event cursor */
+                        revision: string;
+                    };
+                };
+            };
+            /** @description Исправьте поля, типы и ID связей; повтор без исправления не помогает. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Проверьте токен и адрес сервера; получите действующий токен у владельца. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Бесплатный период завершён. Кабинет доступен для просмотра и экспорта. API-токены и новые изменения доступны после подключения платного тарифа. Проверьте доступность нужной функции тарифу пространства. */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Токен другой компании или запрет доступа. Владелец включает запись товаров или работу с заказами в настройках токена. Закрытые методы кабинета недоступны любому обычному токену. Проверьте пару токена и сгенерированной схемы компании. Для действий владельца используйте приложение и его сессию. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Уменьшите размер тела или файла; допустимый формат и размер указаны в описании загрузки. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Сохраните статус и код ошибки; команду повторяйте с прежним ключом после паузы. */
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Защита от чрезмерной нагрузки; повтор после Retry-After. Снизьте параллельность обращений пространства и повторите после Retry-After. Повторите после Retry-After с тем же ключом команды; избегайте неограниченных повторов. */
+            429: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    get_procurement_imports_importId_suggestions: {
+        parameters: {
+            query: {
+                /** @description Значение параметра; тип и допустимые значения приведены ниже. */
+                supplierId: string;
+            };
+            header?: {
+                /** @description Company ID из сгенерированной схемы. Несовпадение отклоняется до записи данных. */
+                "X-Bistrysklad-Company"?: string;
+            };
+            path: {
+                /** @description ID связанной записи из ответа API этого пространства. */
+                importId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Данные компании */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SupplierProductMatches"];
+                };
+            };
+            /** @description Исправьте поля, типы и ID связей; повтор без исправления не помогает. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Проверьте токен и адрес сервера; получите действующий токен у владельца. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Бесплатный период завершён. Кабинет доступен для просмотра и экспорта. API-токены и новые изменения доступны после подключения платного тарифа. Проверьте доступность нужной функции тарифу пространства. */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Токен другой компании или запрет доступа. Владелец включает запись товаров или работу с заказами в настройках токена. Закрытые методы кабинета недоступны любому обычному токену. Проверьте пару токена и сгенерированной схемы компании. Для действий владельца используйте приложение и его сессию. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Проверьте ID и пространство; запись могла быть удалена. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Защита от чрезмерной нагрузки; повтор после Retry-After. Снизьте параллельность обращений пространства и повторите после Retry-After. Повторите после Retry-After с тем же ключом команды; избегайте неограниченных повторов. */
+            429: {
+                headers: {
+                    /** @description Ожидание после 429 в секундах */
+                    "Retry-After"?: string;
                     [name: string]: unknown;
                 };
                 content: {
@@ -8963,6 +10641,12 @@ export interface operations {
                 priceTypeId?: string;
                 /** @description ID витрины (профиля каталога). */
                 profileId?: string;
+                /** @description Плановая дата доставки. today, tomorrow, week, unreserved или включительный YYYY-MM-DD..YYYY-MM-DD. */
+                deliveryPeriod?: string;
+                /** @description Для сессии приложения. Счётчики всех статусов в выбранном периоде до пагинации и фильтра по статусу. */
+                statusCounts?: boolean;
+                /** @description Использовать этап исполнения для фильтра по статусу и счётчиков продаж. */
+                executionStatus?: boolean;
                 /** @description JSON ResourceQuery: типизированные conditions, sort, valueIds, match; фильтрация/сортировка выполняются до pagination. */
                 selection?: string;
             };
