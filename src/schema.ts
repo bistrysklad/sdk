@@ -3189,6 +3189,8 @@ export interface components {
             tab?: string;
             /** @description Planned delivery in Moscow time. A preset or YYYY-MM-DD..YYYY-MM-DD. */
             deliveryPeriod?: string;
+            /** @description Active orders with an outstanding tracked quantity, including partial reservations. */
+            needsReservation?: boolean;
             statusCounts?: boolean;
             /** @description Use the read-only fulfillment stage for sales filters and counts. */
             executionStatus?: boolean;
@@ -10641,9 +10643,11 @@ export interface operations {
                 priceTypeId?: string;
                 /** @description ID витрины (профиля каталога). */
                 profileId?: string;
-                /** @description Плановая дата доставки. today, tomorrow, week, unreserved или включительный YYYY-MM-DD..YYYY-MM-DD. */
+                /** @description Плановая дата доставки. today, tomorrow, week или включительный YYYY-MM-DD..YYYY-MM-DD. Для старых ссылок unreserved равнозначен needsReservation=true без отбора по дате. */
                 deliveryPeriod?: string;
-                /** @description Для сессии приложения. Счётчики всех статусов в выбранном периоде до пагинации и фильтра по статусу. */
+                /** @description Нужен резерв. При true выбирает активные заказы с отсутствующим или частичным резервом учитываемого товара. Работает вместе с deliveryPeriod до расчёта счётчиков и разбивки на страницы. */
+                needsReservation?: boolean;
+                /** @description Для сессии приложения. Счётчики учитывают дату доставки и отбор по нехватке резерва до разбивки на страницы и фильтра по статусу. */
                 statusCounts?: boolean;
                 /** @description Использовать этап исполнения для фильтра по статусу и счётчиков продаж. */
                 executionStatus?: boolean;
